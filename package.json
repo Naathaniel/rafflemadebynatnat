@@ -1,0 +1,7 @@
+{
+  "name": "rafflemadebynatnat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "account": "node scripts/account.mjs", "guest": "node scripts/account.mjs guest", "dev": "node scripts/dev.mjs" }
+}

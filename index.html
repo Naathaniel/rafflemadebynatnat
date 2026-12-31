@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fil"><head><meta charset="utf-8">
+<title>Raffle Rumble</title>
+<meta name="claude:search" content="A raffle name picker played as a wrestling battle royal. Type up to 40 names, add a face photo cropped to a ready-made head shape, gender and body size to each cartoon fighter, whose face changes with every emotion, then watch everyone enter one by one before they fight in one big ring. Each elimination plays in slow motion with a whistle, with cartoon props, near falls and last-second saves, then a board crosses out the name and waits for a Continue button. Fighters can be saved as characters and reused. The last two go to a timed duel, a referee's decision and a giant finishing move. Results are random by default; a settings panel can set the winner and order, and the screen says the host picked the winner once it is announced. Crimson arena, white mat, yellow accents, Tagalog announcer. Also: spin the wheel, duck race, royal rumble, random winner picker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700&family=Barlow:wght@500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="login.css">
+</head><body class="loading locked">
+<div id="door"><form id="f">
+  <h1>Raffle Rumble <small>creator: natdionisio</small></h1>
+  <p style="margin:6px 0"><select class="langsel" id="ui2" aria-label="Language / Wika"><option value="tl">Tagalog</option><option value="en">English</option><option value="bcl">Bicol</option></select></p>
+  <label for="u">Username</label>
+  <input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+  <label for="p">Password</label>
+  <input id="p" name="password" type="password" autocomplete="current-password" required>
+  <label class="k"><input type="checkbox" id="k"> Manatiling naka-login sa browser na ito</label>
+  <button id="go">Pumasok</button>
+  <p id="e" role="alert"></p>
+</form></div>
+<p id="wait">Nilo-load ang mga fighter...</p>
+<section id="show">
+<header><h1>Raffle Rumble <small>creator: natdionisio</small></h1>
+<button id="pause" disabled>Pause</button>
+<select id="speed" aria-label="Bilis ng laban"><option value="1">Normal na bilis</option><option value="1.6">Mabilis</option><option value="3">Sobrang bilis</option></select>
+<select class="langsel" id="ui" aria-label="Language / Wika"><option value="tl">Tagalog</option><option value="en">English</option><option value="bcl">Bicol</option></select>
+<select id="lang" aria-label="Boses ng announcer"><option value="m">Announcer: Lalaki</option><option value="f">Announcer: Babae</option></select>
+<select id="secs" aria-label="Ilang segundo bawat round"><option value="0">Round: 12-18 sec</option></select>
+<button id="snd" aria-pressed="true">Sound: on</button>
+<button id="full">Full screen</button>
+<button id="reset" disabled>Reset</button>
+<button id="gear" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="7"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1"/></svg></button>
+<button id="logout">Log out</button></header>
+<div id="pit"><canvas id="cv" role="img" aria-label="Wrestling ring kung saan naglalaban ang mga pangalan"></canvas>
+<div id="ask"><button id="start" class="go">Simulan ang laban</button><button id="cont" class="go" hidden>Ituloy ang laban</button><button id="again" hidden>Alisin ang nanalo, laban ulit</button></div></div>
+<div id="bar"><p id="cap" aria-live="polite"></p><button id="skip" hidden>Skip</button><button id="skipall" hidden>Skip lahat ng entrance</button></div>
+</section>
+<main id="low">
+<section><div class="top"><h2>Mga fighter</h2><p id="tally"></p></div><ul id="ros"></ul>
+<div class="top" id="libtop"><h2>Mga naka-save na character</h2><p id="libnote"></p></div>
+<p id="libhelp">Pindutin ang character para isali o alisin sa laban. Hindi ito nabubura kahit mag-Reset.</p>
+<div id="libbtn"><button id="saveall">I-save lahat ng fighter</button><button id="addall">Isali lahat</button><button id="newc">Bagong character</button><button id="peek" aria-pressed="false">Ipakita ang mga mukha</button></div>
+<ul id="lib"></ul></section>
+<aside><h2><label for="names">Mga pangalan</label></h2>
+<textarea id="names" spellcheck="false" aria-describedby="note"></textarea>
+<p id="note"></p>
+<p style="color:var(--soft);margin:6px 0 16px">Isang pangalan bawat linya. <span id="fair">Random ang bawat out, kaya pantay ang chance ng lahat.</span> Pindutin ang fighter para lagyan ng mukha at piliin ang katawan.</p>
+<section id="wins" hidden><h2>Mga nanalo</h2><ol id="past"></ol></section></aside>
+</main>
+<dialog id="set" aria-labelledby="sett"><h2 id="sett">Settings</h2>
+<label class="opt"><input type="radio" name="how" id="howr" checked><div><b>Random (default)</b><span>Pantay ang chance ng lahat.</span></div></label>
+<label class="opt"><input type="radio" name="how" id="hows"><div><b>Custom na mananalo</b><span>Ikaw ang pipili. Walang makikita habang naglalaban para surprise. Pagka-announce ng panalo, lalabas ang "Pinili ng host ang panalo".</span></div></label>
+<div id="custom" hidden><label class="l" for="win">Mananalo</label><select id="win"></select>
+<details><summary>Pagkakasunod ng matatanggal</summary><div id="outs"></div></details></div>
+<p class="own" style="margin:16px 0 8px">Sa browser na ito naka-save ang mga binago mo. Para lumabas din sa ibang device, i-download ang account file at ipalit sa <b>account</b> folder sa GitHub.</p>
+<button class="own" id="backup" type="button" style="width:100%">I-download ang account file</button>
+<button id="voxt" type="button" style="width:100%;margin-top:14px">Pakinggan ang boses</button><p id="voxm" role="status" style="min-height:24px;margin-top:6px;font-weight:700"></p>
+<button id="setok" class="go">Tapos na</button></dialog>
+<dialog id="ed" aria-labelledby="edname"><h2 id="edname"></h2>
+<label for="nm">Pangalan</label><input id="nm" maxlength="22" autocomplete="off">
+<div class="two"><canvas id="crop" width="400" height="480" aria-label="I-drag para igitna ang mukha"></canvas><canvas id="prev" width="400" height="480" aria-label="Itsura ng fighter"></canvas></div>
+<label for="face">Picture ng mukha</label><input type="file" id="face" accept="image/*">
+<div id="zw"><label for="zoom">Laki ng mukha</label><input type="range" id="zoom" min="0.5" max="6" step="0.02" value="1"></div>
+<div id="ptools"><p class="lb">Hugis ng mukha</p><div class="chips" id="shapes"></div>
+<p class="lb">Pag-ayos</p><div class="chips"><button id="tmove" aria-pressed="true">Igalaw</button><button id="terase" aria-pressed="false">Burahin ang gilid</button><button id="tback">Ibalik ang nabura</button></div></div>
+<p class="lb">Subukan ang emotion</p><div class="chips" id="emos"></div>
+<p id="edmsg" role="status"></p>
+<div class="two" style="margin:0"><div><label for="gen">Gender</label><select id="gen"><option value="m">Lalaki</option><option value="f">Babae</option></select></div>
+<div><label for="bld">Katawan</label><select id="bld"><option value="0">Sobrang payat</option><option value="1">Payat</option><option value="2">Sakto lang</option><option value="3">Mataba</option><option value="4">Sobrang taba</option></select></div></div>
+<div class="row"><button id="noface">Alisin ang picture</button><button id="edx">Isara</button><button id="nextf">I-save, sunod</button><button id="edok" class="go">I-save</button></div></dialog>
+<script src="i18n.js"></script>
+<script src="account.js"></script></body></html>

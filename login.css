@@ -1,0 +1,13 @@
+#door{position:fixed;inset:0;z-index:9;overflow:auto;display:none;place-items:center;padding:16px;font:500 16px/1.5 Barlow,Arial,sans-serif;background:radial-gradient(circle at 50% 30%,#d5162f,#5c0615 70%)}
+.locked #door{display:grid}.locked #wait{display:none}
+#door form{width:min(400px,100%);background:#fff;color:#2b0209;color-scheme:light;border-radius:16px;padding:28px 24px;box-shadow:0 18px 0 #0004}
+#door h1{font:700 44px/1.05 "Passion One",Impact,sans-serif;color:#a30f26;margin:0 0 6px}
+#door small{font:500 14px Barlow,Arial,sans-serif;white-space:nowrap}
+#door label{display:block;font-weight:700;margin:14px 0 4px}
+#door input:not([type=checkbox]){width:100%;min-height:48px;font:500 18px Barlow,Arial,sans-serif;padding:0 12px;border:2px solid #a30f26;border-radius:8px;background:#fff;color:#2b0209}
+#door .k{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+#door .k input{width:22px;height:22px;accent-color:#a30f26}
+#door button{width:100%;min-height:50px;margin-top:14px;font:700 18px Barlow,Arial,sans-serif;border:0;border-radius:8px;background:#ffd21f;color:#2b0209;cursor:pointer}
+#door button:disabled{opacity:.6}
+#door :focus-visible{outline:3px solid #2b0209;outline-offset:2px}
+#e{min-height:24px;margin:10px 0 0;font-weight:700;color:#a30f26}
